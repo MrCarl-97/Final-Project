@@ -20,8 +20,7 @@ class TicTacToeClient:
         self.window = tk.Tk()
         self.window.title("Multiplayer Tic-Tac-Toe")
         
-        # [Requirement 7] Intuitive and user-friendly front end
-        # Setting a fixed window size ensures consistent layout.
+        # Intuitive and user-friendly front end
         self.window.geometry("500x400")
 
         # ==========================================
@@ -33,7 +32,7 @@ class TicTacToeClient:
         self.board = [""] * 9        # Internal list to track the state of 9 cells
         self.game_active = False     # Prevents clicking buttons when waiting or game over
         
-        # [Requirement 5] Track wins, losses, and draws
+        # Track wins, losses, and draws
         # These counters track the session statistics.
         self.wins = 0
         self.losses = 0
@@ -53,7 +52,6 @@ class TicTacToeClient:
         # 5. Threading for Network Listener
         # ==========================================
         # [Critical Architecture Decision]
-        # Why Multithreading? 
         # The GUI runs on the main thread. Network operations like 'recv()' are blocking.
         # If we run 'recv()' on the main thread, the window will freeze and become unresponsive.
         # Solution: Start a separate daemon thread specifically to listen for incoming messages.
@@ -61,7 +59,7 @@ class TicTacToeClient:
         receive_thread.daemon = True  # Daemon threads automatically close when the main program exits
         receive_thread.start()
 
-        # Start the GUI event loop
+        # Start the GUI event loop, until the window is closed.
         self.window.mainloop()
 
     def connect_to_server(self):
@@ -141,7 +139,7 @@ class TicTacToeClient:
 
     def update_board(self, index, symbol):
         """ 
-        [Requirement 3] Synchronization
+        Synchronization
         Updates the internal board state and the GUI button text.
         """
         self.board[index] = symbol
@@ -228,7 +226,7 @@ class TicTacToeClient:
 
     def check_game_status(self):
         """ 
-        [Requirement 5] Win/Loss Logic
+        Win/Loss Logic
         Checks rows, columns, and diagonals for a win.
         """
         winner = None

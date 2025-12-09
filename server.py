@@ -23,7 +23,7 @@ waiting_client = None
 # ==========================================
 def log(message):
     """ 
-    [Requirement 6] Server Logs
+    Server Logs
     Function: Prints messages with timestamps to the console to track connection activity.
     Note for Presentation: This helps administrators monitor the server status.
     """
@@ -33,10 +33,10 @@ def log(message):
 # ==========================================
 # 4. Client Handling Thread
 # ==========================================
+# Listens to one client and forwards messages to the opponent.
 def handle_client(client_socket, opponent_socket):
     """
     Core Communication Logic: Responsible for forwarding messages from one player to the other.
-    Args:
     """
     try:
         while True:
@@ -45,13 +45,13 @@ def handle_client(client_socket, opponent_socket):
             # Buffer size is set to 1024 bytes, sufficient for Tic-Tac-Toe coordinates and short chats.
             data = client_socket.recv(1024)
             
-            # If data is empty, it means the client disconnected (TCP FIN).
+            # If data is empty, it means the client disconnected (TCP FINISH).
             if not data:
                 break
             
             # 2. Forward/Relay Data
-            # [Requirement 1 & 4] Real-time Moves & Chat
-            # The server does not process game logic (e.g., win/loss check).
+            # Real-time Moves & Chat
+            # The server does not process game logic.
             # It acts as a "relay," forwarding data from A to B exactly as received.
             opponent_socket.send(data)
             
@@ -102,7 +102,7 @@ def start_server():
             log(f"New connection from {addr}")
 
             # 5. Matchmaking Logic
-            # [Requirement 2] Users can join and wait for an opponent
+            # Users can join and wait for an opponent
             if waiting_client is None:
                 # Scenario A: No one is currently waiting.
                 waiting_client = client
